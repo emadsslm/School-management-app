@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعلانات - جودائم المركزية</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .announcements-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .announcement-form {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .announcement-form.active {
+            display: block;
+        }
+        
+        .announcements-grid {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .announcement-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .announcement-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .announcement-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .announcement-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .announcement-type {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .type-urgent {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+        
+        .type-important {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .type-general {
+            background: rgba(0, 123, 255, 0.2);
+            color: #007bff;
+        }
+        
+        .type-event {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+        }
+        
+        .announcement-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .announcement-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .announcement-body {
+            padding: 25px;
+        }
+        
+        .announcement-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .announcement-content {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .announcement-footer {
+            padding: 15px 25px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .announcement-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .announcement-stats {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .filter-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .priority-announcements {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+        
+        .priority-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .priority-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .priority-content {
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .announcements-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            
+            .filter-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .announcement-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            
+            .announcement-meta {
+                justify-content: space-between;
+            }
+            
+            .announcement-actions {
+                justify-content: center;
+            }
+            
+            .announcement-footer {
+                flex-direction: column;
+                gap: 10px;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>جودائم المركزية</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="#">عن المدرسة</a></li>
+                <li><a href="#">اتصل بنا</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile">
+            <span>مرحباً، المدير</span>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">لوحة التحكم</a></li>
+                <li><a href="students.html">الطلاب</a></li>
+                <li><a href="classes.html">الفصول</a></li>
+                <li><a href="teachers.html">المعلمين</a></li>
+                <li><a href="attendance_grades.html">الحضور والدرجات</a></li>
+                <li><a href="announcements.html">الإعلانات</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="announcements-header">
+            <h1>الإعلانات والتنبيهات</h1>
+            <button class="btn" onclick="toggleAnnouncementForm()">إضافة إعلان جديد</button>
+        </div>
+        
+        <div class="priority-announcements">
+            <div class="priority-title">
+                <div class="priority-icon">!</div>
+                إعلان عاجل
+            </div>
+            <div class="priority-content">
+                تنبيه هام: سيتم عقد اجتماع طارئ لأولياء الأمور يوم الأحد القادم الساعة 10:00 صباحاً في قاعة المدرسة الكبرى لمناقشة خطة العام الدراسي الجديد والإجراءات الاحترازية المطلوبة.
+            </div>
+        </div>
+        
+        <div class="announcement-form" id="announcementForm">
+            <h3>إضافة إعلان جديد</h3>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">عنوان الإعلان</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">نوع الإعلان</label>
+                        <select class="form-control" required>
+                            <option>اختر نوع الإعلان</option>
+                            <option>عاجل</option>
+                            <option>مهم</option>
+                            <option>عام</option>
+                            <option>فعالية</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label class="form-label">محتوى الإعلان</label>
+                        <textarea class="form-control" rows="5" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">تاريخ النشر</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تاريخ الانتهاء</label>
+                        <input type="date" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="submit" class="btn">نشر الإعلان</button>
+                    <button type="button" class="btn btn-secondary" onclick="toggleAnnouncementForm()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="filter-section">
+            <h3>تصفية الإعلانات</h3>
+            <div class="filter-row">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="البحث في الإعلانات">
+                </div>
+                <div class="form-group">
+                    <select class="form-control">
+                        <option>جميع الأنواع</option>
+                        <option>عاجل</option>
+                        <option>مهم</option>
+                        <option>عام</option>
+                        <option>فعالية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select class="form-control">
+                        <option>جميع الفترات</option>
+                        <option>اليوم</option>
+                        <option>هذا الأسبوع</option>
+                        <option>هذا الشهر</option>
+                    </select>
+                </div>
+                <button class="btn">بحث</button>
+            </div>
+        </div>
+        
+        <div class="announcements-grid">
+            <div class="announcement-card">
+                <div class="announcement-header">
+                    <div class="announcement-meta">
+                        <span class="announcement-type type-important">مهم</span>
+                        <span class="announcement-date">8 يناير 2025</span>
+                    </div>
+                    <div class="announcement-actions">
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                        <a href="#" class="btn-small btn-delete">حذف</a>
+                    </div>
+                </div>
+                <div class="announcement-body">
+                    <h3 class="announcement-title">اجتماع أولياء الأمور</h3>
+                    <p class="announcement-content">
+                        يسر إدارة مدرسة جودائم المركزية دعوة جميع أولياء الأمور لحضور الاجتماع الدوري الذي سيعقد يوم الخميس القادم الموافق 12 يناير 2025 في تمام الساعة 4:00 مساءً في قاعة المدرسة الكبرى. سيتم خلال الاجتماع مناقشة أداء الطلاب الأكاديمي والأنشطة المدرسية المقبلة.
+                    </p>
+                </div>
+                <div class="announcement-footer">
+                    <div class="announcement-author">
+                        <div class="author-avatar">إ</div>
+                        <span>إدارة المدرسة</span>
+                    </div>
+                    <div class="announcement-stats">
+                        <span>👁 245 مشاهدة</span>
+                        <span>📌 مثبت</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="announcement-card">
+                <div class="announcement-header">
+                    <div class="announcement-meta">
+                        <span class="announcement-type type-event">فعالية</span>
+                        <span class="announcement-date">7 يناير 2025</span>
+                    </div>
+                    <div class="announcement-actions">
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                        <a href="#" class="btn-small btn-delete">حذف</a>
+                    </div>
+                </div>
+                <div class="announcement-body">
+                    <h3 class="announcement-title">مسابقة القرآن الكريم السنوية</h3>
+                    <p class="announcement-content">
+                        تعلن إدارة المدرسة عن بدء التسجيل في مسابقة القرآن الكريم السنوية للعام الدراسي 2025. المسابقة مفتوحة لجميع طلاب المدرسة من الصف الأول إلى السادس. آخر موعد للتسجيل هو 20 يناير 2025. للتسجيل يرجى مراجعة مكتب الأنشطة الطلابية.
+                    </p>
+                </div>
+                <div class="announcement-footer">
+                    <div class="announcement-author">
+                        <div class="author-avatar">أ</div>
+                        <span>قسم الأنشطة</span>
+                    </div>
+                    <div class="announcement-stats">
+                        <span>👁 189 مشاهدة</span>
+                        <span>📅 فعالية</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="announcement-card">
+                <div class="announcement-header">
+                    <div class="announcement-meta">
+                        <span class="announcement-type type-general">عام</span>
+                        <span class="announcement-date">6 يناير 2025</span>
+                    </div>
+                    <div class="announcement-actions">
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                        <a href="#" class="btn-small btn-delete">حذف</a>
+                    </div>
+                </div>
+                <div class="announcement-body">
+                    <h3 class="announcement-title">تحديث مواعيد الدوام المدرسي</h3>
+                    <p class="announcement-content">
+                        نود إعلامكم بأنه تم تحديث مواعيد الدوام المدرسي اعتباراً من الأسبوع القادم. الدوام الصباحي من الساعة 8:00 صباحاً حتى 12:30 ظهراً. يرجى الالتزام بالمواعيد الجديدة وضرورة وصول الطلاب قبل بداية الطابور الصباحي.
+                    </p>
+                </div>
+                <div class="announcement-footer">
+                    <div class="announcement-author">
+                        <div class="author-avatar">إ</div>
+                        <span>إدارة المدرسة</span>
+                    </div>
+                    <div class="announcement-stats">
+                        <span>👁 312 مشاهدة</span>
+                        <span>ℹ️ معلومات</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="announcement-card">
+                <div class="announcement-header">
+                    <div class="announcement-meta">
+                        <span class="announcement-type type-urgent">عاجل</span>
+                        <span class="announcement-date">5 يناير 2025</span>
+                    </div>
+                    <div class="announcement-actions">
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                        <a href="#" class="btn-small btn-delete">حذف</a>
+                    </div>
+                </div>
+                <div class="announcement-body">
+                    <h3 class="announcement-title">إجراءات السلامة والوقاية</h3>
+                    <p class="announcement-content">
+                        تذكير هام لجميع الطلاب وأولياء الأمور بضرورة الالتزام بإجراءات السلامة والوقاية داخل المدرسة. يرجى إحضار الكمامات الواقية يومياً واستخدام المعقمات المتوفرة في جميع أنحاء المدرسة. كما نؤكد على أهمية عدم حضور الطلاب في حالة ظهور أي أعراض مرضية.
+                    </p>
+                </div>
+                <div class="announcement-footer">
+                    <div class="announcement-author">
+                        <div class="author-avatar">ص</div>
+                        <span>قسم الصحة المدرسية</span>
+                    </div>
+                    <div class="announcement-stats">
+                        <span>👁 456 مشاهدة</span>
+                        <span>⚠️ تنبيه</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 جودائم المركزية. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        function toggleAnnouncementForm() {
+            const form = document.getElementById('announcementForm');
+            form.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعلمين - جودائم المركزية</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .teacher-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .teacher-header {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .teacher-avatar {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .teacher-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .teacher-title {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .teacher-body {
+            padding: 25px;
+        }
+        
+        .teacher-info {
+            margin-bottom: 20px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .info-value {
+            color: var(--dark-color);
+        }
+        
+        .teacher-subjects {
+            margin-bottom: 20px;
+        }
+        
+        .subjects-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .subject-tag {
+            background: rgba(0, 123, 255, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .teacher-classes {
+            margin-bottom: 20px;
+        }
+        
+        .classes-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .class-tag {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--secondary-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .teacher-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .teacher-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card-small {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-number-small {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label-small {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .filter-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        @media (max-width: 768px) {
+            .teachers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .teacher-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .teacher-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>جودائم المركزية</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="#">عن المدرسة</a></li>
+                <li><a href="#">اتصل بنا</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile">
+            <span>مرحباً، المدير</span>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">لوحة التحكم</a></li>
+                <li><a href="students.html">الطلاب</a></li>
+                <li><a href="classes.html">الفصول</a></li>
+                <li><a href="teachers.html">المعلمين</a></li>
+                <li><a href="attendance_grades.html">الحضور والدرجات</a></li>
+                <li><a href="announcements.html">الإعلانات</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="students-header">
+            <h1>إدارة المعلمين</h1>
+            <button class="btn">إضافة معلم جديد</button>
+        </div>
+        
+        <div class="teacher-stats">
+            <div class="stat-card-small">
+                <div class="stat-number-small">89</div>
+                <div class="stat-label-small">إجمالي المعلمين</div>
+            </div>
+            <div class="stat-card-small">
+                <div class="stat-number-small">42</div>
+                <div class="stat-label-small">الفصول المُدرَّسة</div>
+            </div>
+            <div class="stat-card-small">
+                <div class="stat-number-small">15</div>
+                <div class="stat-label-small">التخصصات</div>
+            </div>
+        </div>
+        
+        <div class="filter-section">
+            <h3>البحث والتصفية</h3>
+            <div class="filter-row">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="البحث بالاسم أو رقم المعلم">
+                </div>
+                <div class="form-group">
+                    <select class="form-control">
+                        <option>جميع التخصصات</option>
+                        <option>اللغة العربية</option>
+                        <option>الرياضيات</option>
+                        <option>العلوم</option>
+                        <option>التربية الإسلامية</option>
+                        <option>التاريخ</option>
+                        <option>الجغرافيا</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select class="form-control">
+                        <option>جميع الحالات</option>
+                        <option>نشط</option>
+                        <option>في إجازة</option>
+                        <option>غير نشط</option>
+                    </select>
+                </div>
+                <button class="btn">بحث</button>
+            </div>
+        </div>
+        
+        <div class="teachers-grid">
+            <div class="teacher-card">
+                <div class="teacher-header">
+                    <div class="teacher-avatar">م.أ</div>
+                    <div class="teacher-name">محمد أحمد علي</div>
+                    <div class="teacher-title">مدرس اللغة العربية</div>
+                </div>
+                <div class="teacher-body">
+                    <div class="teacher-info">
+                        <div class="info-row">
+                            <span class="info-label">رقم المعلم:</span>
+                            <span class="info-value">T2025001</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">سنوات الخبرة:</span>
+                            <span class="info-value">12 سنة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">رقم الهاتف:</span>
+                            <span class="info-value">0912345678</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">البريد الإلكتروني:</span>
+                            <span class="info-value">m.ahmed@school.ly</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-subjects">
+                        <h4>المواد المُدرَّسة:</h4>
+                        <div class="subjects-list">
+                            <span class="subject-tag">اللغة العربية</span>
+                            <span class="subject-tag">الأدب</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-classes">
+                        <h4>الفصول المُدرَّسة:</h4>
+                        <div class="classes-list">
+                            <span class="class-tag">السادس أ</span>
+                            <span class="class-tag">السادس ب</span>
+                            <span class="class-tag">الخامس أ</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-actions">
+                        <a href="#" class="btn-small btn-view">عرض التفاصيل</a>
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                        <a href="#" class="btn-small btn-delete">حذف</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="teacher-card">
+                <div class="teacher-header">
+                    <div class="teacher-avatar">ف.س</div>
+                    <div class="teacher-name">فاطمة سالم أحمد</div>
+                    <div class="teacher-title">مدرسة الرياضيات</div>
+                </div>
+                <div class="teacher-body">
+                    <div class="teacher-info">
+                        <div class="info-row">
+                            <span class="info-label">رقم المعلم:</span>
+                            <span class="info-value">T2025002</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">سنوات الخبرة:</span>
+                            <span class="info-value">8 سنوات</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">رقم الهاتف:</span>
+                            <span class="info-value">0923456789</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">البريد الإلكتروني:</span>
+                            <span class="info-value">f.salem@school.ly</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-subjects">
+                        <h4>المواد المُدرَّسة:</h4>
+                        <div class="subjects-list">
+                            <span class="subject-tag">الرياضيات</span>
+                            <span class="subject-tag">الهندسة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-classes">
+                        <h4>الفصول المُدرَّسة:</h4>
+                        <div class="classes-list">
+                            <span class="class-tag">السادس ب</span>
+                            <span class="class-tag">الخامس أ</span>
+                            <span class="class-tag">الرابع أ</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-actions">
+                        <a href="#" class="btn-small btn-view">عرض التفاصيل</a>
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                        <a href="#" class="btn-small btn-delete">حذف</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="teacher-card">
+                <div class="teacher-header">
+                    <div class="teacher-avatar">ع.م</div>
+                    <div class="teacher-name">عمر محمد سالم</div>
+                    <div class="teacher-title">مدرس العلوم</div>
+                </div>
+                <div class="teacher-body">
+                    <div class="teacher-info">
+                        <div class="info-row">
+                            <span class="info-label">رقم المعلم:</span>
+                            <span class="info-value">T2025003</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">سنوات الخبرة:</span>
+                            <span class="info-value">15 سنة</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">رقم الهاتف:</span>
+                            <span class="info-value">0934567890</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">البريد الإلكتروني:</span>
+                            <span class="info-value">o.mohamed@school.ly</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-subjects">
+                        <h4>المواد المُدرَّسة:</h4>
+                        <div class="subjects-list">
+                            <span class="subject-tag">العلوم</span>
+                            <span class="subject-tag">الفيزياء</span>
+                            <span class="subject-tag">الكيمياء</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-classes">
+                        <h4>الفصول المُدرَّسة:</h4>
+                        <div class="classes-list">
+                            <span class="class-tag">السادس أ</span>
+                            <span class="class-tag">الخامس ب</span>
+                            <span class="class-tag">الرابع ب</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-actions">
+                        <a href="#" class="btn-small btn-view">عرض التفاصيل</a>
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                        <a href="#" class="btn-small btn-delete">حذف</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="teacher-card">
+                <div class="teacher-header">
+                    <div class="teacher-avatar">خ.أ</div>
+                    <div class="teacher-name">خديجة أحمد محمد</div>
+                    <div class="teacher-title">مدرسة التربية الإسلامية</div>
+                </div>
+                <div class="teacher-body">
+                    <div class="teacher-info">
+                        <div class="info-row">
+                            <span class="info-label">رقم المعلم:</span>
+                            <span class="info-value">T2025004</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">سنوات الخبرة:</span>
+                            <span class="info-value">10 سنوات</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">رقم الهاتف:</span>
+                            <span class="info-value">0945678901</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">البريد الإلكتروني:</span>
+                            <span class="info-value">k.ahmed@school.ly</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-subjects">
+                        <h4>المواد المُدرَّسة:</h4>
+                        <div class="subjects-list">
+                            <span class="subject-tag">التربية الإسلامية</span>
+                            <span class="subject-tag">القرآن الكريم</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-classes">
+                        <h4>الفصول المُدرَّسة:</h4>
+                        <div class="classes-list">
+                            <span class="class-tag">الرابع أ</span>
+                            <span class="class-tag">الثالث أ</span>
+                            <span class="class-tag">الثالث ب</span>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-actions">
+                        <a href="#" class="btn-small btn-view">عرض التفاصيل</a>
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                        <a href="#" class="btn-small btn-delete">حذف</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 جودائم المركزية. جميع الحقوق محفوظة.</p>
+    </footer>
+</body>
+</html>
+

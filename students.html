@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الطلاب - جودائم المركزية</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .students-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .search-filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .search-filter-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .student-form {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .student-form.active {
+            display: block;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        .students-table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .table-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px 25px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .students-table th,
+        .students-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .students-table th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        .students-table tr:hover {
+            background: rgba(0, 123, 255, 0.05);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.9rem;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-edit {
+            background: #ffc107;
+        }
+        
+        .btn-edit:hover {
+            background: #e0a800;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+        }
+        
+        .btn-delete:hover {
+            background: #c82333;
+        }
+        
+        .btn-view {
+            background: #17a2b8;
+        }
+        
+        .btn-view:hover {
+            background: #138496;
+        }
+        
+        .student-status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+        }
+        
+        .status-inactive {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            gap: 10px;
+        }
+        
+        .pagination a {
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination a:hover,
+        .pagination a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .search-filter-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .students-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>جودائم المركزية</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="#">عن المدرسة</a></li>
+                <li><a href="#">اتصل بنا</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile">
+            <span>مرحباً، المدير</span>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">لوحة التحكم</a></li>
+                <li><a href="students.html">الطلاب</a></li>
+                <li><a href="classes.html">الفصول</a></li>
+                <li><a href="teachers.html">المعلمين</a></li>
+                <li><a href="attendance_grades.html">الحضور والدرجات</a></li>
+                <li><a href="announcements.html">الإعلانات</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="students-header">
+            <h1>إدارة الطلاب</h1>
+            <button class="btn" onclick="toggleStudentForm()">إضافة طالب جديد</button>
+        </div>
+        
+        <div class="search-filter-section">
+            <h3>البحث والتصفية</h3>
+            <div class="search-filter-row">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="البحث بالاسم أو رقم الطالب">
+                </div>
+                <div class="form-group">
+                    <select class="form-control">
+                        <option>جميع الصفوف</option>
+                        <option>الصف الأول</option>
+                        <option>الصف الثاني</option>
+                        <option>الصف الثالث</option>
+                        <option>الصف الرابع</option>
+                        <option>الصف الخامس</option>
+                        <option>الصف السادس</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select class="form-control">
+                        <option>جميع الحالات</option>
+                        <option>نشط</option>
+                        <option>غير نشط</option>
+                    </select>
+                </div>
+                <button class="btn">بحث</button>
+            </div>
+        </div>
+        
+        <div class="student-form" id="studentForm">
+            <h3>إضافة طالب جديد</h3>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الطالب</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">تاريخ الميلاد</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الصف</label>
+                        <select class="form-control" required>
+                            <option>اختر الصف</option>
+                            <option>الصف الأول</option>
+                            <option>الصف الثاني</option>
+                            <option>الصف الثالث</option>
+                            <option>الصف الرابع</option>
+                            <option>الصف الخامس</option>
+                            <option>الصف السادس</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label class="form-label">العنوان</label>
+                        <textarea class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">اسم ولي الأمر</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم هاتف ولي الأمر</label>
+                        <input type="tel" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <button type="submit" class="btn">حفظ البيانات</button>
+                    <button type="button" class="btn btn-secondary" onclick="toggleStudentForm()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="students-table-container">
+            <div class="table-header">
+                قائمة الطلاب (1,247 طالب)
+            </div>
+            <table class="students-table">
+                <thead>
+                    <tr>
+                        <th>رقم الطالب</th>
+                        <th>الاسم الكامل</th>
+                        <th>الصف</th>
+                        <th>ولي الأمر</th>
+                        <th>رقم الهاتف</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2025001</td>
+                        <td>أحمد محمد علي</td>
+                        <td>الصف السادس أ</td>
+                        <td>محمد علي أحمد</td>
+                        <td>0912345678</td>
+                        <td><span class="student-status status-active">نشط</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-small btn-view">عرض</a>
+                                <a href="#" class="btn-small btn-edit">تعديل</a>
+                                <a href="#" class="btn-small btn-delete">حذف</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2025002</td>
+                        <td>فاطمة أحمد محمد</td>
+                        <td>الصف الخامس ب</td>
+                        <td>أحمد محمد سالم</td>
+                        <td>0923456789</td>
+                        <td><span class="student-status status-active">نشط</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-small btn-view">عرض</a>
+                                <a href="#" class="btn-small btn-edit">تعديل</a>
+                                <a href="#" class="btn-small btn-delete">حذف</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2025003</td>
+                        <td>عمر سالم أحمد</td>
+                        <td>الصف الرابع أ</td>
+                        <td>سالم أحمد علي</td>
+                        <td>0934567890</td>
+                        <td><span class="student-status status-active">نشط</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-small btn-view">عرض</a>
+                                <a href="#" class="btn-small btn-edit">تعديل</a>
+                                <a href="#" class="btn-small btn-delete">حذف</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2025004</td>
+                        <td>خديجة محمد سالم</td>
+                        <td>الصف الثالث ب</td>
+                        <td>محمد سالم أحمد</td>
+                        <td>0945678901</td>
+                        <td><span class="student-status status-inactive">غير نشط</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-small btn-view">عرض</a>
+                                <a href="#" class="btn-small btn-edit">تعديل</a>
+                                <a href="#" class="btn-small btn-delete">حذف</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2025005</td>
+                        <td>يوسف علي محمد</td>
+                        <td>الصف الثاني أ</td>
+                        <td>علي محمد سالم</td>
+                        <td>0956789012</td>
+                        <td><span class="student-status status-active">نشط</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-small btn-view">عرض</a>
+                                <a href="#" class="btn-small btn-edit">تعديل</a>
+                                <a href="#" class="btn-small btn-delete">حذف</a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="pagination">
+                <a href="#">السابق</a>
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <a href="#">5</a>
+                <a href="#">التالي</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 جودائم المركزية. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        function toggleStudentForm() {
+            const form = document.getElementById('studentForm');
+            form.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
+

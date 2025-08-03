@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الفصول - جودائم المركزية</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .class-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .class-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .class-header {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .class-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .class-level {
+            opacity: 0.9;
+        }
+        
+        .class-body {
+            padding: 20px;
+        }
+        
+        .class-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .info-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .class-teacher {
+            background: rgba(40, 167, 69, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .teacher-name {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .teacher-subject {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .class-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .subjects-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .subject-card {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .subject-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .subject-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .subject-hours {
+            opacity: 0.9;
+        }
+        
+        .schedule-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .schedule-table th,
+        .schedule-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        
+        .schedule-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .schedule-table td {
+            background: #f8f9fa;
+            transition: background-color 0.3s ease;
+        }
+        
+        .schedule-table td:hover {
+            background: rgba(0, 123, 255, 0.1);
+        }
+        
+        .time-slot {
+            background: var(--secondary-color);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .subject-slot {
+            background: white;
+            color: var(--dark-color);
+        }
+        
+        .break-slot {
+            background: #ffc107;
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .classes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .class-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule-table {
+                font-size: 0.8rem;
+            }
+            
+            .schedule-table th,
+            .schedule-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>جودائم المركزية</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="#">عن المدرسة</a></li>
+                <li><a href="#">اتصل بنا</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile">
+            <span>مرحباً، المدير</span>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">لوحة التحكم</a></li>
+                <li><a href="students.html">الطلاب</a></li>
+                <li><a href="classes.html">الفصول</a></li>
+                <li><a href="teachers.html">المعلمين</a></li>
+                <li><a href="attendance_grades.html">الحضور والدرجات</a></li>
+                <li><a href="announcements.html">الإعلانات</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="students-header">
+            <h1>إدارة الفصول والمواد</h1>
+            <button class="btn">إضافة فصل جديد</button>
+        </div>
+        
+        <div class="classes-grid">
+            <div class="class-card">
+                <div class="class-header">
+                    <div class="class-name">الصف السادس أ</div>
+                    <div class="class-level">المرحلة الابتدائية</div>
+                </div>
+                <div class="class-body">
+                    <div class="class-info">
+                        <div class="info-item">
+                            <div class="info-number">32</div>
+                            <div class="info-label">عدد الطلاب</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-number">8</div>
+                            <div class="info-label">عدد المواد</div>
+                        </div>
+                    </div>
+                    <div class="class-teacher">
+                        <div class="teacher-name">أ. محمد أحمد علي</div>
+                        <div class="teacher-subject">مدرس الفصل</div>
+                    </div>
+                    <div class="class-actions">
+                        <a href="#" class="btn-small btn-view">عرض التفاصيل</a>
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="class-card">
+                <div class="class-header">
+                    <div class="class-name">الصف السادس ب</div>
+                    <div class="class-level">المرحلة الابتدائية</div>
+                </div>
+                <div class="class-body">
+                    <div class="class-info">
+                        <div class="info-item">
+                            <div class="info-number">28</div>
+                            <div class="info-label">عدد الطلاب</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-number">8</div>
+                            <div class="info-label">عدد المواد</div>
+                        </div>
+                    </div>
+                    <div class="class-teacher">
+                        <div class="teacher-name">أ. فاطمة سالم أحمد</div>
+                        <div class="teacher-subject">مدرسة الفصل</div>
+                    </div>
+                    <div class="class-actions">
+                        <a href="#" class="btn-small btn-view">عرض التفاصيل</a>
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="class-card">
+                <div class="class-header">
+                    <div class="class-name">الصف الخامس أ</div>
+                    <div class="class-level">المرحلة الابتدائية</div>
+                </div>
+                <div class="class-body">
+                    <div class="class-info">
+                        <div class="info-item">
+                            <div class="info-number">30</div>
+                            <div class="info-label">عدد الطلاب</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-number">7</div>
+                            <div class="info-label">عدد المواد</div>
+                        </div>
+                    </div>
+                    <div class="class-teacher">
+                        <div class="teacher-name">أ. عمر محمد سالم</div>
+                        <div class="teacher-subject">مدرس الفصل</div>
+                    </div>
+                    <div class="class-actions">
+                        <a href="#" class="btn-small btn-view">عرض التفاصيل</a>
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="class-card">
+                <div class="class-header">
+                    <div class="class-name">الصف الرابع أ</div>
+                    <div class="class-level">المرحلة الابتدائية</div>
+                </div>
+                <div class="class-body">
+                    <div class="class-info">
+                        <div class="info-item">
+                            <div class="info-number">25</div>
+                            <div class="info-label">عدد الطلاب</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-number">6</div>
+                            <div class="info-label">عدد المواد</div>
+                        </div>
+                    </div>
+                    <div class="class-teacher">
+                        <div class="teacher-name">أ. خديجة أحمد محمد</div>
+                        <div class="teacher-subject">مدرسة الفصل</div>
+                    </div>
+                    <div class="class-actions">
+                        <a href="#" class="btn-small btn-view">عرض التفاصيل</a>
+                        <a href="#" class="btn-small btn-edit">تعديل</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subjects-section">
+            <h2>المواد الدراسية</h2>
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <div class="subject-name">اللغة العربية</div>
+                    <div class="subject-hours">6 حصص أسبوعياً</div>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-name">الرياضيات</div>
+                    <div class="subject-hours">5 حصص أسبوعياً</div>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-name">العلوم</div>
+                    <div class="subject-hours">4 حصص أسبوعياً</div>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-name">التربية الإسلامية</div>
+                    <div class="subject-hours">3 حصص أسبوعياً</div>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-name">التاريخ</div>
+                    <div class="subject-hours">2 حصة أسبوعياً</div>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-name">الجغرافيا</div>
+                    <div class="subject-hours">2 حصة أسبوعياً</div>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-name">التربية البدنية</div>
+                    <div class="subject-hours">2 حصة أسبوعياً</div>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-name">التربية الفنية</div>
+                    <div class="subject-hours">1 حصة أسبوعياً</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="schedule-section">
+            <h2>الجدول الدراسي - الصف السادس أ</h2>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>الوقت</th>
+                        <th>الأحد</th>
+                        <th>الاثنين</th>
+                        <th>الثلاثاء</th>
+                        <th>الأربعاء</th>
+                        <th>الخميس</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time-slot">8:00 - 8:45</td>
+                        <td class="subject-slot">اللغة العربية</td>
+                        <td class="subject-slot">الرياضيات</td>
+                        <td class="subject-slot">العلوم</td>
+                        <td class="subject-slot">اللغة العربية</td>
+                        <td class="subject-slot">التربية الإسلامية</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">8:45 - 9:30</td>
+                        <td class="subject-slot">الرياضيات</td>
+                        <td class="subject-slot">اللغة العربية</td>
+                        <td class="subject-slot">الرياضيات</td>
+                        <td class="subject-slot">العلوم</td>
+                        <td class="subject-slot">اللغة العربية</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">9:30 - 10:00</td>
+                        <td class="break-slot" colspan="5">استراحة</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">10:00 - 10:45</td>
+                        <td class="subject-slot">العلوم</td>
+                        <td class="subject-slot">التربية الإسلامية</td>
+                        <td class="subject-slot">اللغة العربية</td>
+                        <td class="subject-slot">الرياضيات</td>
+                        <td class="subject-slot">العلوم</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">10:45 - 11:30</td>
+                        <td class="subject-slot">التاريخ</td>
+                        <td class="subject-slot">الجغرافيا</td>
+                        <td class="subject-slot">التربية الإسلامية</td>
+                        <td class="subject-slot">التربية البدنية</td>
+                        <td class="subject-slot">الرياضيات</td>
+                    </tr>
+                    <tr>
+                        <td class="time-slot">11:30 - 12:15</td>
+                        <td class="subject-slot">التربية البدنية</td>
+                        <td class="subject-slot">التربية الفنية</td>
+                        <td class="subject-slot">التاريخ</td>
+                        <td class="subject-slot">الجغرافيا</td>
+                        <td class="subject-slot">التربية الإسلامية</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 جودائم المركزية. جميع الحقوق محفوظة.</p>
+    </footer>
+</body>
+</html>
+
